@@ -1,0 +1,29 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Node / Next.js
+node_modules/
+.next/
+dist/
+
+# Flutter
+apps/mobile/build/
+apps/mobile/.dart_tool/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Never commit real data exports
+*.csv
+*.xlsx
+exports/

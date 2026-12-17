@@ -1,0 +1,27 @@
+# Sprint plan — Phase 1
+
+Two-week sprints. Assumes ~15–20 hours/week from Nirav. Review the pace at the end of Sprint 2.
+
+| Sprint | Dates (approx.) | Goal | Status |
+|---|---|---|---|
+| 1 | Dec 13 – Dec 26 | Repo + Supabase project set up; database schema v0 applied; Odoo discovery report; data-quality report | In progress |
+| 2 | Dec 27 – Jan 9 | Odoo → Supabase sync (branches, classes, children, guardians); admin dashboard: sign-in, classes, children, staff | |
+| 3 | Jan 10 – Jan 23 | Flutter app shell (AR/EN, RTL, brand); teacher sign-in; attendance; journal post with photos | |
+| 4 | Jan 24 – Feb 6 | Approval queue; QR invites + SMS login for parents; parent journal view | |
+| 5 | Feb 7 – Feb 20 | Daily care report; messages and announcements | |
+| 6 | Feb 21 – Mar 6 | Smart Pickup; push notifications | |
+| 7 | Mar 7 – Mar 20 | Voice-to-Report; basic Parent Assistant; dashboard KPIs | |
+| 8 | Mar 21 – Apr 10 | Security pass, testing with sister-company developer, outside security check, pilot prep | |
+| Pilot | May – Jun 2027 | Mesayel, 2–3 classrooms | |
+
+## Sprint 1 checklist
+- [ ] Create private GitHub repo `lta-app`, push this starter kit
+- [ ] Create Supabase project (pick a nearby Asia Pacific or Europe region; note the choice here)
+- [ ] Apply `supabase/migrations/20261213000000_init.sql`
+- [ ] Load fake seed data and test the access rules (a parent must not see another child)
+- [ ] Odoo: create a read-only API user; run `odoo/odoo_discover.py`; share the report (contains no personal data)
+- [ ] Decide which Odoo model/fields map to children, guardians, classes
+- [ ] Data-quality report (children without class / guardian / valid mobile)
+
+## Log
+- 2026-12-13 — Starter kit created: project brief, schema v0, Odoo discovery script.
