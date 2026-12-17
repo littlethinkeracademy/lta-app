@@ -85,4 +85,19 @@ select pg_temp.expect('parent 2 still cannot see it', (select count(*) from post
 set local request.jwt.claim.sub = '00000000-0000-0000-0000-0000000000c1';
 select pg_temp.expect('admin sees all children', (select count(*) from children), 2);
 
+-- Final result: every public table must have RLS on.
+-- Reaching this point means every check above passed.
+do $$
+declare n_tables int; n_no_rls int;
+begin
+  select count(*), count(*) filter (where not c.relrowsecurity)
+    into n_tables, n_no_rls
+    from pg_class c join pg_namespace n on n.oid = c.relnamespace
+   where n.nspname = 'public' and c.relkind = 'r';
+  if n_no_rls > 0 then
+    raise exception 'FAIL: % of % public tables have RLS off', n_no_rls, n_tables;
+  end if;
+  raise notice 'RESULT: ALL ACCESS TESTS PASSED (% tables, all with RLS)', n_tables;
+end $$;
+
 rollback;  -- leaves no test data behind
