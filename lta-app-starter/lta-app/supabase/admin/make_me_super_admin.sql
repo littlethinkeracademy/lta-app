@@ -1,9 +1,12 @@
 -- =====================================================================
 -- Make a signed-in person an active super_admin.
--- 1. Sign in to the admin dashboard once with your email (you will see "No access").
+-- The dashboard never creates accounts (sign-in uses shouldCreateUser: false),
+-- so the first account is made in the Supabase dashboard:
+-- 1. Authentication -> Users -> Add user -> Create new user: your email,
+--    any long random password (never used), tick "Auto Confirm User".
 -- 2. Replace you@example.com below with that email, then run this in the
 --    Supabase SQL Editor (as postgres).
--- 3. Reload the dashboard.
+-- 3. Open the admin dashboard and sign in with the emailed code.
 -- Do not commit a copy with a real email in it.
 -- =====================================================================
 insert into staff (user_id, full_name, role, branch_id, email, active)

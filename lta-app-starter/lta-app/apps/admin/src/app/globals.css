@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+/* LTA brand (CLAUDE.md): navy, mint, sky, sun, orange; flat colours, rounded cards, pill buttons */
+@theme {
+  --color-navy: #2B3E9C;
+  --color-navy-dark: #1E2D78;
+  --color-mint: #64C895;
+  --color-sky: #5ECBF5;
+  --color-sun: #F3E10B;
+  --color-orange: #F15B1F;
+  --color-page: #F4F6FC;
+  --color-ink: #1B2140;
+  --color-muted: #5A6275;
+  --color-line: #E6E9F7;
+  --color-mint-soft: #E3F5EB;
+  --color-mint-ink: #1F6B45;
+  --color-sun-soft: #FDF9D6;
+  --color-sun-ink: #6B5B00;
+  --color-orange-soft: #FEE9DF;
+  --color-orange-ink: #B23E0C;
+  --color-sky-soft: #E2F6FD;
+  --color-sky-ink: #0B5A78;
+
+  --font-heading: var(--font-fredoka), var(--font-tajawal), sans-serif;
+  --font-body: var(--font-nunito), var(--font-tajawal), "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+/* Arabic: Tajawal for everything (Fredoka and Nunito have no Arabic letters) */
+[dir="rtl"] body,
+[dir="rtl"] .font-heading {
+  font-family: var(--font-tajawal), sans-serif;
+}
