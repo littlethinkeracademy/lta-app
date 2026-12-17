@@ -15,13 +15,14 @@ Two-week sprints. Assumes ~15–20 hours/week from Nirav. Review the pace at the
 | Pilot | May – Jun 2027 | Mesayel, 2–3 classrooms | |
 
 ## Sprint 1 checklist
-- [ ] Create private GitHub repo `lta-app`, push this starter kit
-- [ ] Create Supabase project (pick a nearby Asia Pacific or Europe region; note the choice here)
-- [ ] Apply `supabase/migrations/20261213000000_init.sql`
-- [ ] Load fake seed data and test the access rules (a parent must not see another child)
+- [x] Create private GitHub repo `lta-app`, push this starter kit
+- [x] Create Supabase project (pick a nearby Asia Pacific or Europe region; note the choice here) — region: _to note_
+- [x] Apply `supabase/migrations/20261213000000_init.sql`
+- [x] Load fake seed data and test the access rules (a parent must not see another child)
 - [ ] Odoo: create a read-only API user; run `odoo/odoo_discover.py`; share the report (contains no personal data)
 - [ ] Decide which Odoo model/fields map to children, guardians, classes
 - [ ] Data-quality report (children without class / guardian / valid mobile)
 
 ## Log
 - 2026-12-13 — Starter kit created: project brief, schema v0, Odoo discovery script.
+- 2026-12-17 — Repo on GitHub. Supabase project created; `init.sql` applied. Grants migration (`20261217000000_grants.sql`) applied so signed-in users can use the tables, with RLS still deciding which rows they see. That SQL file is not in the repo yet. `supabase/tests/access_rules_test.sql` passes on Supabase: 27 tables, RLS on all of them. Private `media` storage bucket created. Still to do: the Odoo read-only user and discovery report, the field mapping, and the data-quality report.
