@@ -11,7 +11,7 @@ Two-week sprints. Assumes ~15–20 hours/week from Nirav. Review the pace at the
 | 5 | Feb 7 – Feb 20 | Daily care report; messages and announcements | |
 | 6 | Feb 21 – Mar 6 | Smart Pickup; push notifications | |
 | 7 | Mar 7 – Mar 20 | Voice-to-Report; basic Parent Assistant; dashboard KPIs | |
-| 8 | Mar 21 – Apr 10 | Security pass, testing with sister-company developer, outside security check, pilot prep | |
+| 8 | Mar 21 – Apr 10 | Security pass, testing with sister-company developer, outside security check, pilot prep (incl. separate production Supabase project for real Odoo data) | |
 | Pilot | May – Jun 2027 | Mesayel, 2–3 classrooms | |
 
 ## Sprint 1 checklist
@@ -25,4 +25,6 @@ Two-week sprints. Assumes ~15–20 hours/week from Nirav. Review the pace at the
 
 ## Log
 - 2026-12-13 — Starter kit created: project brief, schema v0, Odoo discovery script.
-- 2026-12-17 — Repo on GitHub. Supabase project created; `init.sql` applied. Grants migration (`20261217000000_grants.sql`) applied so signed-in users can use the tables, with RLS still deciding which rows they see. That SQL was not in the repo, so it has been rewritten as a file: check that it matches what was run on Supabase. The access test now ends with a final RESULT line. `supabase/tests/access_rules_test.sql` passes on Supabase: 27 tables, RLS on all of them. Private `media` storage bucket created. Still to do: the Odoo read-only user and discovery report, the field mapping, and the data-quality report.
+- 2026-12-17 — Repo on GitHub. Supabase project created; `init.sql` applied. Grants migration (`20261217000000_grants.sql`) applied so signed-in users can use the tables, with RLS still deciding which rows they see. That SQL was not in the repo, so it has been rewritten as a file: check that it matches what was run on Supabase. The access test now ends with a final RESULT line.
+- 2026-12-17 — Decision: the current Supabase project is the development project. It holds fake data only and never real children's data. A separate production project is created before the pilot.
+- 2026-12-17 — Role migrations added (Sprint 2 prep), following "LTA User Roles and Access Rights": `super_admin` and `branch_office` roles, `is_super_admin()`, `is_branch_office_of()`, `staff_branches` (extra branch access), `app_settings` (super_admin only), and only super_admin may add or edit staff. The access tests are extended to cover them. To be run on Supabase before the dashboard work starts. `supabase/tests/access_rules_test.sql` passes on Supabase: 27 tables, RLS on all of them. Private `media` storage bucket created. Still to do: the Odoo read-only user and discovery report, the field mapping, and the data-quality report.

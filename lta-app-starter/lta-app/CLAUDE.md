@@ -18,6 +18,8 @@ Three apps on one backend:
 
 ## Decisions (fixed unless Nirav changes them)
 - **Backend:** Supabase (PostgreSQL, Auth, Storage, Row Level Security). No AWS-direct.
+- **Supabase projects:** the current project is the **development** project. It holds fake data only and will never hold real children's data. Before the pilot we create a separate **production** project for real Odoo data.
+- **Staff roles** (from "LTA User Roles and Access Rights"): `super_admin` (full control; the only role that adds or edits staff and changes system settings), `admin` (all branches, no system settings), `branch_office` (own branch only, and extra branches only if a super_admin gives them), plus the school roles `branch_head`, `teacher`, `assistant` and `gate`. Leavers are deactivated, never deleted.
 - **Backups:** daily copy of the database and storage to a second location (not only Supabase's own backups).
 - **Portability:** plain PostgreSQL + file storage; avoid vendor-only features where a standard one works.
 - **Student database comes from Odoo 18.** Odoo is the master for branches, classes, children, guardians. The app never edits those in Odoo. Sync is read-only via Odoo's external API.
