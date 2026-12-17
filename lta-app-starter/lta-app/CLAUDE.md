@@ -22,8 +22,9 @@ Three apps on one backend:
 - **Staff roles** (from "LTA User Roles and Access Rights"): `super_admin` (full control; the only role that adds or edits staff and changes system settings), `admin` (all branches, no system settings), `branch_office` (own branch only, and extra branches only if a super_admin gives them), plus the school roles `branch_head`, `teacher`, `assistant` and `gate`. Leavers are deactivated, never deleted.
 - **Backups:** daily copy of the database and storage to a second location (not only Supabase's own backups).
 - **Portability:** plain PostgreSQL + file storage; avoid vendor-only features where a standard one works.
-- **Student database comes from Odoo 18.** Odoo is the master for branches, classes, children, guardians. The app never edits those in Odoo. Sync is read-only via Odoo's external API.
-- **Online fee payment is OUT of scope.** Fees and KNET stay in Odoo.
+- **Demo data first.** Everything is built and tested on fake demo data (`supabase/seed/fake_data.sql`). Real Odoo data arrives only with the Odoo sync in Sprint 8, into the production project.
+- **Student database comes from Odoo 18.** Odoo is the master for branches, classes, children, guardians. The app never edits those in Odoo. Sync is read-only via Odoo's external API (Sprint 8).
+- **Online fee payment comes last** (Sprint 9): payment integration with Odoo/KNET. Odoo stays the master for fees.
 - **Parent login:** one QR invite per child → install app → enter mobile number → SMS one-time code. The mobile number must match a guardian's number from Odoo. No passwords.
 - **Staff login:** created by admin; email or mobile + OTP.
 - **Languages:** Arabic and English everywhere. Arabic is right-to-left. Store names in both where Odoo has them.
@@ -42,8 +43,8 @@ Three apps on one backend:
 ## Phase 1 scope (pilot at Mesayel, May–June 2027)
 M1 accounts & roles · M2 journal with approval · M3 daily care report · M4 attendance ·
 M5 voice-to-report · M6 smart pickup · M7 messages & announcements · M8 basic assistant ·
-M9 admin dashboard · M10 Odoo sync.
-Out: development tracker levels, AI daily story, memory book, progress garden, payments, camera AI, command centre AI, student logins, quizzes.
+M9 admin dashboard · M10 Odoo sync (Sprint 8) · M11 fee payments via Odoo/KNET (Sprint 9, last).
+Out: development tracker levels, AI daily story, memory book, progress garden, camera AI, command centre AI, student logins, quizzes.
 
 Full spec: "LTA App — Phase 1 Requirements Specification" (Claude Docs). Sprint plan: `docs/sprint-plan.md`.
 
